@@ -1,0 +1,51 @@
+# Konfiguracija eksperimenta: Verifikacija govornika pri vrlo kratkim iskazima
+# Sve putanje su relativne u odnosu na korijen projekta.
+
+data_dir: data
+cache_dir: cache
+results_dir: results
+figures_dir: figures
+
+seed: 42                 # glavno sjeme (odabir sesija, upisnih iskaza, UBM)
+crop_seeds: [0, 1, 2]    # ponavljanja nasumičnog položaja izreza testnog uzorka
+
+splits:
+  background: [train-clean-100, dev-other, test-other]  # UBM, kohorta, kompenzacija
+  dev: dev-clean                                        # kalibracija, pragovi
+  eval: test-clean                                      # konačni rezultati
+
+vad: energy                  # zadani VAD: energy | silero | none
+
+# Trajanja testnih uzoraka (s) - neto govor nakon VAD-a
+test_durations: [0.5, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0]
+min_test_speech: 8.0         # testni iskazi moraju imati >= 8 s govora (upareni dizajn)
+
+# Upis: n_enroll_utts iskaza iz jedne sesije, svaki izrezan na enroll_dur/n_enroll_utts
+n_enroll_utts: 3
+enroll_durations: [3.0, 6.0, 12.0, 24.0]
+default_enroll_dur: 24.0
+
+# Agregacija testnih segmenata: ukupno trajanje T podijeljeno na komade duljine c
+chunk_totals: [2.0, 3.0, 8.0]   # moraju biti među test_durations; koriste se samo djeljivi c
+chunk_lengths: [0.5, 1.0, 2.0]
+
+# Pozadinski skup
+background_utts_per_spk: 4
+cohort_top_k: 200
+# oduzimanje srednje ugradnje pozadinskog skupa prije kosinusa - odluka po sustavu
+# donesena na DEV skupu (E0, results/e0_centering_decision.json)
+center_embeddings: {ecapa: true, xvector: false, wavlm: false}
+
+gmm:
+  n_components: 256
+  relevance: 16.0
+  top_c: 5
+  ubm_max_frames: 600000
+
+# E7: robusnost na žamor (babble od 5 pozadinskih govornika) u testnim uzorcima; upis čist
+noise_snrs: [20, 10, 5, 0]
+noise_durations: [0.5, 1.0, 2.0, 3.0, 5.0, 8.0]
+
+systems: [gmm, xvector, ecapa, wavlm]
+p_targets: [0.01, 0.05]
+n_bootstrap: 500

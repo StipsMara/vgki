@@ -1,7 +1,5 @@
 # Verifikacija govornika pri vrlo kratkim iskazima
 
-**Speaker verification with very short utterances** – projekt iz kolegija *Biometrijski sustavi*
-(FOI Varaždin, 2026./2027.). Autor: **Stjepan Marić**.
 
 Koliko kratko smije biti govorni uzorak, a da verifikacija govornika i dalje bude pouzdana?
 Projekt mjeri kako trajanje testnog uzorka (0,5–8 s neto govora) utječe na **tri generacije**
@@ -9,8 +7,6 @@ sustava (klasični MFCC + GMM-UBM, nadzirano treniran ECAPA-TDNN, samonadzirani 
 **četiri načina agregacije segmenata**, ispituje **AS-norm** i **kalibraciju ovisnu o trajanju (QMF)**,
 mjeri **vrijeme odziva** i **robusnost na žamor**, a sve je zapakirano u **prototip** (CLI + web-aplikacija)
 s podesivim trajanjem uzorka.
-
-![Cjevovod](figures/fig_pipeline.png)
 
 ## Ključni rezultati (evaluacijski skup `test-clean`, upis 24 s)
 
@@ -22,8 +18,6 @@ s podesivim trajanjem uzorka.
 
 *Prosjek preko 3 sjemena izreza; 260 ciljnih / 13 404 neciljnih pokušaja po uvjetu (rezolucija ≈ 0,4 %).
 Intervali pouzdanosti i sve ostale metrike su u `results/tables/`.*
-
-![EER u ovisnosti o trajanju](figures/fig_e1_eer_vs_duration.png)
 
 1. **Trajanje:** pogreška raste nelinearno, s kritičnom granicom oko 1–1,5 s neto govora. ECAPA-TDNN
    postiže EER < 2 % od ~0,9 s, a < 5 % od ~0,55 s govora.
@@ -44,33 +38,31 @@ Intervali pouzdanosti i sve ostale metrike su u `results/tables/`.*
 | ECAPA-TDNN, globalna | 0,349 / 0,703 | 0,065 / 0,204 | 0,042 / 0,004 |
 | ECAPA-TDNN, **QMF** | **0,238 / 0,526** | 0,070 / 0,171 | **0,005** / 0,038 |
 
-📄 Cjelovita dokumentacija: [`docs/Dokumentacija_projekta.pdf`](docs/Dokumentacija_projekta.pdf) ·
-🎞️ Prezentacija: [`docs/Prezentacija_projekta.pdf`](docs/Prezentacija_projekta.pdf)
 
 ![Demo aplikacija](figures/demo_screenshot.png)
 
 ## Što je u repozitoriju
 
 ```
-svshort/            biblioteka: VAD, MFCC+GMM-UBM, ugradnje, agregacija, AS-norm, kalibracija, metrike, prototip
-scripts/            4 koraka cjevovoda: 1 podaci (preuzimanje+protokol) · 2 značajke (ugradnje+GMM)
-                    · 3 eksperimenti (E0-E7+latencija) · 4 izvještaj (grafovi+tablice+brojke)
-app/demo_app.py     web-demo (Gradio): upis, provjera s klizačem trajanja, LibriSpeech demo, brisanje predložaka
-configs/            svi parametri i sjemena (default.yaml)
-results/            CSV rezultati, tablice, kalibratori, provjera curenja
-figures/            svi grafovi
-docs/               dokumentacija (.docx/.pdf), prezentacija (.pptx/.pdf), izvori dokumentacije
-tests/              jedinični testovi (EER, minDCF, Cllr, kalibracija, VAD, agregacija, AS-norm, bootstrap)
+svshort/            
+scripts/            
+                    
+app/demo_app.py     
+configs/           
+results/           
+figures/        
+docs/               
+tests/             
 ```
 
 ## Pokretanje
 
 ```powershell
-conda env create -f environment.yml      # točne verzije: requirements-lock.txt
+conda env create -f environment.yml      # requirements-lock.txt
 conda activate svshort
 
 python -m pytest -q tests                # 11 testova
-./run_all.ps1                            # cijeli eksperiment (~1,5–2 h na RTX 3050 Laptop)
+./run_all.ps1                            # cijeli eksperiment
 python app/demo_app.py                   # demo na http://127.0.0.1:7860
 ```
 
@@ -95,7 +87,7 @@ python -m svshort.cli delete --name ana   # pravo na brisanje (GDPR čl. 17)
 - Duboki modeli su javno dostupni (SpeechBrain, Microsoft) i trenirani na VoxCelebu, pa nema preklapanja s LibriSpeechom.
   GMM-UBM, centriranje, AS-norm, kalibracija i QMF trenirani su u ovom projektu.
 
-## Etika i privatnost
+## Privatnost
 
 Nisu prikupljani novi biometrijski podaci. Prototip čuva samo ugradnje (vektore), nikada zvučne
 zapise, i omogućuje brisanje predloška. Govornici su označeni isključivo brojčanim oznakama.
